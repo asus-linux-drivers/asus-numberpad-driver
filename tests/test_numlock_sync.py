@@ -22,12 +22,21 @@ def load(ns, *names):
 
 def driver(system_led, numlock=False, last_system_numlock=None, mode=1):
     state = {"led": system_led}
+    last_led = last_system_numlock
+
+    def get_system_numlock():
+        nonlocal last_led
+        current_led = state["led"]
+        changed = last_led is None or current_led != last_led
+        last_led = current_led
+        return current_led, changed
+
     ns = dict(numlock=numlock, last_system_numlock=last_system_numlock,
               sys_numlock_enables_numpad=mode, numpad_disables_sys_numlock=True,
               CONFIG_NUMLOCK_ENABLES_NUMPAD="sys_numlock_enables_numpad",
               coactivator_keys=[], touchpad_disables_numpad=False,
               touchpad_name="test touchpad", numlock_lock=threading.Lock(),
-              get_system_numlock=lambda: state["led"],
+              get_system_numlock=get_system_numlock,
               is_device_enabled=lambda _: True, are_modifier_keys_pressed=lambda _: True,
               send_numlock_key=Mock(), set_none_to_current_mt_slot=Mock(),
               activate_numpad=Mock(), deactivate_numpad=Mock(),
