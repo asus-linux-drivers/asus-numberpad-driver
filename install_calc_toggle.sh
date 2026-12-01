@@ -15,7 +15,8 @@ case "$response" in
     [yY][eE][sS]|[yY])
         ;;
     *)
-        exit 0
+        # this script is sourced by install.sh, so exit would abort the whole installation
+        return 0 2>/dev/null || exit 0
         ;;
 esac
 
