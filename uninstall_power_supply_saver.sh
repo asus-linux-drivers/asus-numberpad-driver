@@ -13,6 +13,13 @@ fi
 sudo rm -f "$INSTALL_DIR_PATH/udev/power_supply_is_ac.sh"
 sudo rm -f "$INSTALL_DIR_PATH/udev/power_supply_is_bat.sh"
 
+# root-owned location of the udev scripts (see install_power_supply_saver.sh)
+if [ -z "$UDEV_SCRIPTS_BASE_PATH" ]; then
+    UDEV_SCRIPTS_BASE_PATH="/usr/local/lib/asus-numberpad-driver"
+fi
+sudo rm -f "$UDEV_SCRIPTS_BASE_PATH/udev/power_supply_is_ac.sh" "$UDEV_SCRIPTS_BASE_PATH/udev/power_supply_is_bat.sh"
+sudo rmdir --ignore-fail-on-non-empty "$UDEV_SCRIPTS_BASE_PATH/udev" "$UDEV_SCRIPTS_BASE_PATH" 2>/dev/null
+
 sudo rm -f $INSTALL_UDEV_DIR_PATH/rules.d/80-numberpad-power-supply.rules
 if [[ $? != 0 ]]
 then
