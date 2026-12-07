@@ -1971,7 +1971,7 @@ def local_numlock_pressed(do_not_deactivate = False, do_not_require_coactivator_
         numlock_lock.release()
         return
 
-    sys_numlock = get_system_numlock()
+    sys_numlock, _ = get_system_numlock()
 
     set_none_to_current_mt_slot()
 
@@ -3096,7 +3096,7 @@ def check_touchpad_status():
     is_touchpad_enabled = is_device_enabled(touchpad_name)
 
     if not is_touchpad_enabled:
-        sys_numlock = get_system_numlock()
+        sys_numlock, _ = get_system_numlock()
 
         numlock = False
         if sys_numlock and numpad_disables_sys_numlock:
@@ -3160,7 +3160,7 @@ def check_numpad_automatical_disable_or_idle_due_inactivity():
             last_event_time != 0 and\
             time() > disable_due_inactivity_time + last_event_time:
 
-            sys_numlock = get_system_numlock()
+            sys_numlock, _ = get_system_numlock()
             if sys_numlock and numpad_disables_sys_numlock:
                 send_numlock_key(1)
                 send_numlock_key(0)
@@ -3216,7 +3216,7 @@ def cleanup():
     try:
         numlock_lock.acquire()
         if numlock:
-            sys_numlock = get_system_numlock()
+            sys_numlock, _ = get_system_numlock()
             if sys_numlock and numpad_disables_sys_numlock:
                 send_numlock_key(1)
                 send_numlock_key(0)
