@@ -9,16 +9,15 @@ fi
 if [ -z "$INSTALL_UDEV_DIR_PATH" ]; then
     INSTALL_UDEV_DIR_PATH="/usr/lib/udev"
 fi
+# root-owned location of the udev scripts (see install_external_keyboard_toggle.sh)
+if [ -z "$UDEV_SCRIPTS_BASE_DIR_PATH" ]; then
+    UDEV_SCRIPTS_BASE_DIR_PATH="/usr/local/lib/asus-numberpad-driver"
+fi
+sudo rm -f "$UDEV_SCRIPTS_BASE_DIR_PATH/udev/external_keyboard_is_connected.sh" "$UDEV_SCRIPTS_BASE_DIR_PATH/udev/external_keyboard_is_disconnected.sh"
+sudo rmdir --ignore-fail-on-non-empty "$UDEV_SCRIPTS_BASE_DIR_PATH/udev" "$UDEV_SCRIPTS_BASE_DIR_PATH" 2>/dev/null
 
 sudo rm -f "$INSTALL_DIR_PATH/udev/external_keyboard_is_connected.sh"
 sudo rm -f "$INSTALL_DIR_PATH/udev/external_keyboard_is_disconnected.sh"
-
-# root-owned location of the udev scripts (see install_external_keyboard_toggle.sh)
-if [ -z "$UDEV_SCRIPTS_BASE_PATH" ]; then
-    UDEV_SCRIPTS_BASE_PATH="/usr/local/lib/asus-numberpad-driver"
-fi
-sudo rm -f "$UDEV_SCRIPTS_BASE_PATH/udev/external_keyboard_is_connected.sh" "$UDEV_SCRIPTS_BASE_PATH/udev/external_keyboard_is_disconnected.sh"
-sudo rmdir --ignore-fail-on-non-empty "$UDEV_SCRIPTS_BASE_PATH/udev" "$UDEV_SCRIPTS_BASE_PATH" 2>/dev/null
 
 sudo rm -f $INSTALL_UDEV_DIR_PATH/rules.d/90-numberpad-external-keyboard.rules
 if [[ $? != 0 ]]

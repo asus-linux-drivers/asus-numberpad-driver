@@ -74,6 +74,7 @@ $ bash install.sh
 
 # ENV VARS (with the defaults)
 INSTALL_DIR_PATH="/usr/share/asus-numberpad-driver"
+UDEV_SCRIPTS_BASE_DIR_PATH="/usr/local/lib/asus-numberpad-driver"
 CONFIG_FILE_DIR_PATH="$INSTALL_DIR_PATH"
 CONFIG_FILE_NAME="numberpad_dev"
 LOGS_DIR_PATH="/var/log/asus-numberpad-driver" # only for install and uninstall logs
