@@ -1,5 +1,14 @@
 # Changelog
 
+## 7.3.1 (12.12.2026)
+
+### Fixed
+
+- NumberPad reactivation from stale NumLock LED (credits @ayoubsaif)
+- Do not abort installation when calculator toggle is declined (credits @maherm)
+- Installing `udev` helper scripts to a root-owned location due security reasons (credits @maherm)
+- Dropped-input recovery (credits @dmytrogajewski)
+
 ## 7.3.0 (11.10.2026)
 
 ### Feature
