@@ -36,7 +36,6 @@ except:
 from xkbcommon import xkb
 import mmap
 import fcntl
-from periphery import I2C
 import signal
 import glob
 import shutil
@@ -1095,23 +1094,26 @@ def send_value_to_touchpad_via_i2c(value):
 
     except subprocess.CalledProcessError as e:
         stderr = e.stderr.decode().strip() if e.stderr else str(e)
-        log.error("i2ctransfer failed: %s; falling back to python-periphery", stderr)
+        log.error("i2ctransfer failed: %s; falling back to raw I2C write", stderr)
 
     except Exception as e:
-        log.error("Error during i2ctransfer: %s; falling back to python-periphery", e)
+        log.error("Error during i2ctransfer: %s; falling back to raw I2C write", e)
 
     try:
         path = f"/dev/i2c-{device_id}"
 
-        with I2C(path) as i2c:
-            msg = I2C.Message(data)
-            i2c.transfer(device_addr, [msg])
+        # from <linux/i2c-dev.h>, force because the address is used by the kernel driver (the same as i2ctransfer -f)
+        I2C_SLAVE_FORCE = 0x0706
 
-        log.debug("Used python-periphery on %s...", path)
+        with open(path, "rb+", buffering=0) as f:
+            fcntl.ioctl(f, I2C_SLAVE_FORCE, device_addr)
+            f.write(bytes(data))
+
+        log.debug("Used raw I2C write on %s...", path)
         return True
 
     except Exception as e:
-        log.error("periphery.I2C failed: %s", e)
+        log.error("Raw I2C write failed: %s", e)
 
     return False
 
@@ -1478,20 +1480,15 @@ if hidraw_path:
 # Open a handle to "/dev/i2c-x", representing the I2C bus
 try:
     path = f"/dev/i2c-{device_id}"
-    i2c = I2C(path)
-    i2c.close()
+    with open(path, "rb+", buffering=0) as f:
+        pass
+    log.debug(f"Successfully opened {path}")
 except Exception as e:
-    log.debug("periphery.I2C failed: %s, trying raw command: open...", e)
-    try:
-        with open(path, "rb+", buffering=0) as f:
-            pass
-        log.debug(f"Successfully opened {path}")
-    except Exception as e2:
-        if hidraw_path:
-            log.debug("Can not open the I2C bus connection (id: %s): %s, only hidraw will be used", device_id, e2)
-        else:
-            log.error("Can not open the I2C bus connection (id: %s): %s", device_id, e2)
-            sys.exit(1)
+    if hidraw_path:
+        log.debug("Can not open the I2C bus connection (id: %s): %s, only hidraw will be used", device_id, e)
+    else:
+        log.error("Can not open the I2C bus connection (id: %s): %s", device_id, e)
+        sys.exit(1)
 
 # Start monitoring the touchpad
 fd_t = open('/dev/input/event' + str(touchpad), 'rb')
