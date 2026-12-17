@@ -914,10 +914,21 @@ getting_device_via_synclient_status_max_failure_count = 1
 model = None
 if len(sys.argv) > 1:
     model = sys.argv[1]
+# When is layout not given or is given empty -> detect it
+if not model:
+    try:
+        from layout_detection import detect_layout
+        model = detect_layout(os.path.dirname(os.path.realpath(__file__)))
+    except Exception:
+        log.exception("Automatic detection of numpad layout failed.")
+    if not model:
+        log.error("Numpad layout could not be detected automatically. Pass name of the layout as first argument (valid value is b7402, e210ma, g533, gx551, gx701, up5401ea, ..).")
+        sys.exit(1)
+    log.info('Detected numpad layout %s', model)
 try:
     model_layout = importlib.import_module('layouts.' + model)
 except:
-    log.error("Numpad layout *.py from dir layouts is required as first argument. Re-run install script or add missing first argument (valid value is b7402, e210ma, g533, gx551, gx701, up5401ea, ..).")
+    log.error("Numpad layout *.py from dir layouts given as first argument could not be loaded. Re-run install script or fix the first argument (valid value is b7402, e210ma, g533, gx551, gx701, up5401ea, ..).")
     sys.exit(1)
 
 # Config file dir

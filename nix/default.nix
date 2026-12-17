@@ -62,6 +62,9 @@ python313Packages.buildPythonPackage {
     # Copy the driver script
     install -Dm755 numberpad.py $out/share/asus-numberpad-driver/numberpad.py
 
+    # Copy the layout detection and its tables
+    install -Dm644 -t $out/share/asus-numberpad-driver layout_detection.py laptop_numberpad_layouts laptop_touchpad_numberpad_layouts.csv
+
     # Copy layouts directory if it exists, and remove __pycache__ if present
     if [ -d layouts ]; then
       cp -r layouts $out/share/asus-numberpad-driver/
