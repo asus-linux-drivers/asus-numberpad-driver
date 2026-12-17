@@ -73,7 +73,7 @@ shopt -s extglob
 		fi
 	fi
 
-	if [[ -f "$CONF_FILE" ]]; then
+	if [[ -f "$CONFIG_FILE_PATH" ]]; then
 
 	    read -r -p "Do you want remove config file [y/N]" RESPONSE
 	    case "$RESPONSE" in [yY][eE][sS]|[yY])
