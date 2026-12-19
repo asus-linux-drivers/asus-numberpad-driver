@@ -28,13 +28,17 @@ shopt -s extglob
     INSTALL_UDEV_DIR_PATH="/usr/lib/udev/"
   fi
   if [ -z "$CONFIG_FILE_DIR_PATH" ]; then
-	  CONFIG_FILE_DIR_PATH="$INSTALL_DIR_PATH"
+	  CONFIG_FILE_DIR_PATH="${XDG_CONFIG_HOME:-$HOME/.config}/asus-numberpad-driver"
   fi
   if [ -z "$CONFIG_FILE_NAME" ]; then
 	  CONFIG_FILE_NAME="numberpad_dev"
   fi
 
   CONFIG_FILE_PATH="$CONFIG_FILE_DIR_PATH/$CONFIG_FILE_NAME"
+  # previously was the config file located in the install directory
+  if [[ ! -f "$CONFIG_FILE_PATH" && -f "$INSTALL_DIR_PATH/$CONFIG_FILE_NAME" ]]; then
+	  CONFIG_FILE_PATH="$INSTALL_DIR_PATH/$CONFIG_FILE_NAME"
+  fi
 	NUMPAD_LAYOUTS_DIR="$INSTALL_DIR_PATH/layouts/"
 
 	NUMPAD_LAYOUTS_DIR_DIFF=""
@@ -73,7 +77,7 @@ shopt -s extglob
 		fi
 	fi
 
-	if [[ -f "$CONF_FILE" ]]; then
+	if [[ -f "$CONFIG_FILE_PATH" ]]; then
 
 	    read -r -p "Do you want remove config file [y/N]" RESPONSE
 	    case "$RESPONSE" in [yY][eE][sS]|[yY])
