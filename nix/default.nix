@@ -15,7 +15,6 @@ let
       pyasyncore
       xkbcommon
       systemd-python
-      python-periphery
     ]
     ++ lib.optionals x11Support [
       xlib
