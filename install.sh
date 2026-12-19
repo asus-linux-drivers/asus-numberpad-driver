@@ -248,6 +248,8 @@ LOGS_INSTALL_LOG_FILE_PATH="$LOGS_DIR_PATH/$LOGS_INSTALL_LOG_FILE_NAME"
     sudo mkdir -p "$INSTALL_DIR_PATH/layouts"
     sudo chown -R "$USER" "$INSTALL_DIR_PATH"
     sudo install numberpad.py "$INSTALL_DIR_PATH"
+    # used for detection of the layout when is the driver started without it
+    sudo install -m 644 -t "$INSTALL_DIR_PATH" layout_detection.py laptop_numberpad_layouts laptop_touchpad_numberpad_layouts.csv
     sudo install -t "$INSTALL_DIR_PATH/layouts" layouts/*.py
 
     if [[ -f "$CONFIG_FILE_PATH" ]]; then

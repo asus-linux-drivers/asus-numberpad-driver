@@ -355,12 +355,12 @@ To see the exact commands for the package manager look [here](./install.sh) (for
 $ systemctl stop --user asus_numberpad_driver@$USER.service
 ```
 
-- To show debug logs run the following command in a terminal (**Do not forget to specify the numpad layout and the config file path**):
+- To show debug logs run the following command in a terminal (**Do not forget to specify the config file path**):
 
 ```bash
 # Debugging installed driver:
 #
-# $ G_MESSAGES_DEBUG=all LOG=DEBUG /usr/share/asus-numberpad-driver/.env/bin/python3 ./numberpad.py <REQUIRED:numpad layout file name without extension .py> <OPTIONAL:directory where is located config file with name: numberpad_dev, by default is taken CWD - current working directory, if inexistent the config file is created and filled with default values>
+# $ G_MESSAGES_DEBUG=all LOG=DEBUG /usr/share/asus-numberpad-driver/.env/bin/python3 ./numberpad.py <OPTIONAL:numpad layout file name without extension .py, by default (or when is empty "") is detected automatically> <OPTIONAL:directory where is located config file with name: numberpad_dev, by default is taken CWD - current working directory, if inexistent the config file is created and filled with default values>
 #
 # Or downloaded (uninstalled yet) driver:
 #
@@ -397,10 +397,10 @@ xdotool key XF86Calculator
 **How to start NumberPad without systemd service?**
 
 - install in standard way using `bash install.sh` and answer no to the question about using `systemd`
-- layout name is required as first argument and as second argument can be optionally passed path to directory where will be autocreated config `numberpad_dev` (default is current working directory):
+- layout name can be optionally passed as first argument (when is missing or empty `""` then the layout is detected automatically by the laptop model and the touchpad) and as second argument can be optionally passed path to directory where will be autocreated config `numberpad_dev` (default is current working directory):
 
 ```
-/usr/share/asus-numberpad-driver/.env/bin/python3 /usr/share/asus-numberpad-driver/numberpad.py <up5401ea|e210ma|..>
+/usr/share/asus-numberpad-driver/.env/bin/python3 /usr/share/asus-numberpad-driver/numberpad.py [up5401ea|e210ma|..]
 ```
 
 **How to install the driver when is used conda for managing multiple Python versions?**
