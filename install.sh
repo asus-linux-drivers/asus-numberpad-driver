@@ -238,7 +238,7 @@ LOGS_INSTALL_LOG_FILE_PATH="$LOGS_DIR_PATH/$LOGS_INSTALL_LOG_FILE_NAME"
       INSTALL_DIR_PATH="/usr/share/asus-numberpad-driver"
     fi
     if [ -z "$CONFIG_FILE_DIR_PATH" ]; then
-      CONFIG_FILE_DIR_PATH="$INSTALL_DIR_PATH"
+      CONFIG_FILE_DIR_PATH="${XDG_CONFIG_HOME:-$HOME/.config}/asus-numberpad-driver"
     fi
     if [ -z "$CONFIG_FILE_NAME" ]; then
       CONFIG_FILE_NAME="numberpad_dev"
@@ -249,6 +249,19 @@ LOGS_INSTALL_LOG_FILE_PATH="$LOGS_DIR_PATH/$LOGS_INSTALL_LOG_FILE_NAME"
     sudo chown -R "$USER" "$INSTALL_DIR_PATH"
     sudo install numberpad.py "$INSTALL_DIR_PATH"
     sudo install -t "$INSTALL_DIR_PATH/layouts" layouts/*.py
+
+    mkdir -p "$CONFIG_FILE_DIR_PATH"
+
+    # previously was the config file located in the install directory
+    PREVIOUS_CONFIG_FILE_PATH="$INSTALL_DIR_PATH/$CONFIG_FILE_NAME"
+    if [[ -f "$PREVIOUS_CONFIG_FILE_PATH" && ! -e "$CONFIG_FILE_PATH" ]]; then
+        if ! mv "$PREVIOUS_CONFIG_FILE_PATH" "$CONFIG_FILE_PATH"; then
+            echo "$PREVIOUS_CONFIG_FILE_PATH cannot be moved to $CONFIG_FILE_PATH"
+            exit 1
+        fi
+        echo "Config file was moved from $PREVIOUS_CONFIG_FILE_PATH to $CONFIG_FILE_PATH"
+        echo
+    fi
 
     if [[ -f "$CONFIG_FILE_PATH" ]]; then
         read -r -p "In system remains config file from previous installation. Do you want replace that config with default config? [y/N]" RESPONSE

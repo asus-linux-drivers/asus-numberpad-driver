@@ -7,7 +7,7 @@ if [ -z "$INSTALL_DIR_PATH" ]; then
     INSTALL_DIR_PATH="/usr/share/asus-numberpad-driver"
 fi
 if [ -z "$CONFIG_FILE_DIR_PATH" ]; then
-    CONFIG_FILE_DIR_PATH="$INSTALL_DIR_PATH"
+    CONFIG_FILE_DIR_PATH="${XDG_CONFIG_HOME:-$HOME/.config}/asus-numberpad-driver"
 fi
 if [ -z "$CONFIG_FILE_NAME" ]; then
     CONFIG_FILE_NAME="numberpad_dev"
@@ -67,6 +67,7 @@ if [ "$COACTIVATOR_KEY" != "None" ]; then
     echo "Applying co-activator key ($COACTIVATOR_KEY) to config file..."
 
     if [ ! -f "$CONFIG_FILE_PATH" ]; then
+        mkdir -p "$(dirname "$CONFIG_FILE_PATH")"
         echo "[main]" | tee "$CONFIG_FILE_PATH" > /dev/null
     fi
 

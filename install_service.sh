@@ -4,7 +4,7 @@ source non_sudo_check.sh
 
 # ENV VARS
 if [ -z "$CONFIG_FILE_DIR_PATH" ]; then
-    CONFIG_FILE_DIR_PATH="/usr/share/asus-numberpad-driver"
+    CONFIG_FILE_DIR_PATH="${XDG_CONFIG_HOME:-$HOME/.config}/asus-numberpad-driver"
 fi
 if [ -z "$LAYOUT_NAME" ]; then
     LAYOUT_NAME="up5401ea"

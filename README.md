@@ -75,7 +75,7 @@ $ bash install.sh
 # ENV VARS (with the defaults)
 INSTALL_DIR_PATH="/usr/share/asus-numberpad-driver"
 UDEV_SCRIPTS_BASE_DIR_PATH="/usr/local/lib/asus-numberpad-driver"
-CONFIG_FILE_DIR_PATH="$INSTALL_DIR_PATH"
+CONFIG_FILE_DIR_PATH="$HOME/.config/asus-numberpad-driver"
 CONFIG_FILE_NAME="numberpad_dev"
 LOGS_DIR_PATH="/var/log/asus-numberpad-driver" # only for install and uninstall logs
 SERVICE_INSTALL_DIR_PATH="$HOME/.config/systemd/user"
@@ -286,7 +286,7 @@ $ bash uninstall.sh
 
 # ENV VARS (with the defaults)
 INSTALL_DIR_PATH="/usr/share/asus-numberpad-driver"
-CONFIG_FILE_DIR_PATH="$INSTALL_DIR_PATH"
+CONFIG_FILE_DIR_PATH="$HOME/.config/asus-numberpad-driver"
 CONFIG_FILE_NAME="numberpad_dev"
 LOGS_DIR_PATH="/var/log/asus-numberpad-driver" # only for install and uninstall logs
 SERVICE_INSTALL_DIR_PATH="$HOME/.config/systemd/user"
@@ -360,7 +360,7 @@ $ systemctl stop --user asus_numberpad_driver@$USER.service
 ```bash
 # Debugging installed driver:
 #
-# $ G_MESSAGES_DEBUG=all LOG=DEBUG /usr/share/asus-numberpad-driver/.env/bin/python3 ./numberpad.py <REQUIRED:numpad layout file name without extension .py> <OPTIONAL:directory where is located config file with name: numberpad_dev, by default is taken CWD - current working directory, if inexistent the config file is created and filled with default values>
+# $ G_MESSAGES_DEBUG=all LOG=DEBUG /usr/share/asus-numberpad-driver/.env/bin/python3 ./numberpad.py <REQUIRED:numpad layout file name without extension .py> <OPTIONAL:directory where is located config file with name: numberpad_dev, by default is taken ~/.config/asus-numberpad-driver, if inexistent the config file is created and filled with default values>
 #
 # Or downloaded (uninstalled yet) driver:
 #
@@ -372,10 +372,10 @@ $ systemctl stop --user asus_numberpad_driver@$USER.service
 
 
 cd asus-numberpad-driver
-G_MESSAGES_DEBUG=all LOG=DEBUG ./numberpad.py "up5401ea" "" # now driver use root of repository as directory for config file named numberpad_dev which if does not exist will be autocreated with default values
+G_MESSAGES_DEBUG=all LOG=DEBUG ./numberpad.py "up5401ea" "./" # now driver use root of repository as directory for config file named numberpad_dev which if does not exist will be autocreated with default values
 
 cd asus-numberpad-driver
-G_MESSAGES_DEBUG=all LOG=DEBUG ./numberpad.py "up5401ea" "/usr/share/asus-numberpad-driver/" # now driver use installed config
+G_MESSAGES_DEBUG=all LOG=DEBUG ./numberpad.py "up5401ea" # now driver use installed config
 ```
 
 - To show pressed keys:
@@ -397,7 +397,7 @@ xdotool key XF86Calculator
 **How to start NumberPad without systemd service?**
 
 - install in standard way using `bash install.sh` and answer no to the question about using `systemd`
-- layout name is required as first argument and as second argument can be optionally passed path to directory where will be autocreated config `numberpad_dev` (default is current working directory):
+- layout name is required as first argument and as second argument can be optionally passed path to directory where will be autocreated config `numberpad_dev` (default is `~/.config/asus-numberpad-driver`):
 
 ```
 /usr/share/asus-numberpad-driver/.env/bin/python3 /usr/share/asus-numberpad-driver/numberpad.py <up5401ea|e210ma|..>
@@ -452,10 +452,10 @@ $ pyenv global system
 ```
 # enabling NumberPad via command line
 sed -i "s/enabled = 0/enabled = 1/g" numberpad_dev
-sed -i "s/enabled = 0/enabled = 1/g" /usr/share/asus-numberpad-driver/numberpad_dev
+sed -i "s/enabled = 0/enabled = 1/g" ~/.config/asus-numberpad-driver/numberpad_dev
 # disabling
 sed -i "s/enabled = 1/enabled = 0/g" numberpad_dev
-sed -i "s/enabled = 1/enabled = 0/g" /usr/share/asus-numberpad-driver/numberpad_dev
+sed -i "s/enabled = 1/enabled = 0/g" ~/.config/asus-numberpad-driver/numberpad_dev
 ```
 
 **Is any key of NumberPad not sent properly?**
@@ -723,7 +723,7 @@ You can also manually edit your layout file (`/usr/share/asus-numberpad-driver/l
 
 ### Configuration file
 
-Attributes which do not depend on a specific Numpad keyboard can be changed according to the table below in the config `numberpad_dev` in the installed driver location `/usr/share/asus-numberpad-driver`. See the example below showing the default attibutes:
+Attributes which do not depend on a specific Numpad keyboard can be changed according to the table below in the config `~/.config/asus-numberpad-driver/numberpad_dev`. See the example below showing the default attibutes:
 
 ```
 [main]
