@@ -20,25 +20,25 @@ touch "$LOGS_UNINSTALL_LOG_FILE_PATH"
 shopt -s extglob
 
 {
-  # ENV VARS
-  if [ -z "$INSTALL_DIR_PATH" ]; then
-    INSTALL_DIR_PATH="/usr/share/asus-numberpad-driver"
-  fi
-  if [ -z "$INSTALL_UDEV_DIR_PATH" ]; then
-    INSTALL_UDEV_DIR_PATH="/usr/lib/udev/"
-  fi
-  if [ -z "$CONFIG_FILE_DIR_PATH" ]; then
-	  CONFIG_FILE_DIR_PATH="${XDG_CONFIG_HOME:-$HOME/.config}/asus-numberpad-driver"
-  fi
-  if [ -z "$CONFIG_FILE_NAME" ]; then
-	  CONFIG_FILE_NAME="numberpad_dev"
-  fi
+  	# ENV VARS
+  	if [ -z "$INSTALL_DIR_PATH" ]; then
+	    INSTALL_DIR_PATH="/usr/share/asus-numberpad-driver"
+  	fi
+  	if [ -z "$INSTALL_UDEV_DIR_PATH" ]; then
+	    INSTALL_UDEV_DIR_PATH="/usr/lib/udev/"
+  	fi
+  	if [ -z "$CONFIG_FILE_DIR_PATH" ]; then
+	  	CONFIG_FILE_DIR_PATH="${XDG_CONFIG_HOME:-$HOME/.config}/asus-numberpad-driver"
+  	fi
+  	if [ -z "$CONFIG_FILE_NAME" ]; then
+	  	CONFIG_FILE_NAME="numberpad_dev"
+  	fi
 
-  CONFIG_FILE_PATH="$CONFIG_FILE_DIR_PATH/$CONFIG_FILE_NAME"
-  # previously was the config file located in the install directory
-  if [[ ! -f "$CONFIG_FILE_PATH" && -f "$INSTALL_DIR_PATH/$CONFIG_FILE_NAME" ]]; then
-	  CONFIG_FILE_PATH="$INSTALL_DIR_PATH/$CONFIG_FILE_NAME"
-  fi
+  	CONFIG_FILE_PATH="$CONFIG_FILE_DIR_PATH/$CONFIG_FILE_NAME"
+  	# previously was the config file located in the install directory
+  	if [[ ! -f "$CONFIG_FILE_PATH" && -f "$INSTALL_DIR_PATH/$CONFIG_FILE_NAME" ]]; then
+	  	CONFIG_FILE_PATH="$INSTALL_DIR_PATH/$CONFIG_FILE_NAME"
+  	fi
 	NUMPAD_LAYOUTS_DIR="$INSTALL_DIR_PATH/layouts/"
 
 	NUMPAD_LAYOUTS_DIR_DIFF=""
