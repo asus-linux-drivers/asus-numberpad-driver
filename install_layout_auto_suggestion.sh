@@ -17,12 +17,12 @@ SUGGESTED_LAYOUT=$(cat laptop_numberpad_layouts | grep "$LAPTOP_NAME" | head -1 
 
 # gathered from users via GA
 if [[ -z "$SUGGESTED_LAYOUT" ]]; then
-  SUGGESTED_LAYOUT=$(cat laptop_touchpad_numberpad_layouts.csv | grep "$LAPTOP_NAME_FULL" | sort -t , -k 6 -r | head -1 | cut -d',' -f4)
+  SUGGESTED_LAYOUT=$(cat laptop_touchpad_numberpad_layouts.csv | grep "$LAPTOP_NAME_FULL" | sort -t , -k 6,6 -n -r | head -1 | cut -d',' -f4)
 else
   LAYOUT_AUTO_SUGGESTION_BY_LAPTOP_PRODUCT=1
 fi
 if [[ -z "$SUGGESTED_LAYOUT" ]]; then
-  SUGGESTED_LAYOUT=$(cat laptop_touchpad_numberpad_layouts.csv | grep "$VENDOR_ID" | grep "$DEVICE_ID" | sort -t , -k 6 -r | head -1 | cut -d',' -f4)
+  SUGGESTED_LAYOUT=$(cat laptop_touchpad_numberpad_layouts.csv | grep "$VENDOR_ID" | grep "$DEVICE_ID" | sort -t , -k 6,6 -n -r | head -1 | cut -d',' -f4)
 elif [[ -z "$LAYOUT_AUTO_SUGGESTION_BY_LAPTOP_PRODUCT" ]]; then
   LAYOUT_AUTO_SUGGESTION_BY_LAPTOP_NAME=1
 fi
