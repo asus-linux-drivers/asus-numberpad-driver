@@ -12,6 +12,7 @@
 ![Badge](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2Fasus-linux-drivers%2Fasus-numberpad-driver&label=Visitors&icon=suit-heart-fill&color=%23e35d6a)
 --
 [![Nix Flakes: Compatible](https://img.shields.io/badge/Nix%20Flakes-Compatible-brightgreen)](https://github.com/asus-linux-drivers/asus-numberpad-driver#installation)
+[![Fedora COPR](https://img.shields.io/badge/Fedora-COPR-51a2da?logo=fedora&logoColor=white)](https://copr.fedorainfracloud.org/coprs/martinszathmari/asus-numberpad-driver/)
 
 The driver is written in python and does not necessarily run as a systemd service ([How to start NumberPad without systemd service?](#faq)). It contains the common NumberPad layouts, you can pick up the right one during the install process. Default settings aim to be the most convenient for the majority. All possible customizations can be found [here](#configuration).
 
@@ -151,6 +152,16 @@ or an available package on [AUR](https://aur.archlinux.org/packages?O=0&SeB=nd&K
 ```bash
 $ paru -S asus-numberpad-driver-${model}-git
 ```
+
+or for Fedora a package from [COPR](https://copr.fedorainfracloud.org/coprs/martinszathmari/asus-numberpad-driver/) (maintained by @[martinszathmari](https://github.com/martinszathmari), built automatically from the releases, [packaging](https://github.com/martinszathmari/asus-numberpad-driver-copr)). The layout is detected automatically and no user groups or reboot are needed (uninstall the driver installed by `install.sh` first):
+
+```bash
+$ sudo dnf copr enable martinszathmari/asus-numberpad-driver
+$ sudo dnf install asus-numberpad-driver
+$ systemctl --user enable --now asus-numberpad-driver
+```
+
+The config file is `~/.config/asus-numberpad-driver/numberpad_dev` and the layout can be set by `NUMBERPAD_LAYOUT` in `systemctl --user edit asus-numberpad-driver`.
 
 or for NixOS you can use flakes for the installation of this driver.
 
@@ -306,6 +317,12 @@ $ bash uninstall_external_keyboard_toggle.sh
 $ bash uninstall_power_supply_saver.sh
 $ bash uninstall_service.sh
 $ bash uninstall_user_groups.sh
+```
+
+or when installed from COPR
+
+```bash
+$ sudo dnf remove asus-numberpad-driver
 ```
 
 ## Reinstallation
