@@ -32,8 +32,8 @@ class DetectLayoutTests(unittest.TestCase):
         self.assertIsNone(self.detect("ASUS TUF Gaming F15 FX506HM_FX506HM", ("04F3", "3230")))
 
     def test_by_touchpad(self):
-        self.assertEqual(self.detect("Unknown laptop", ("04F3", "3230")), "b7402")
-        self.assertEqual(self.detect("", ("04F3", "3230")), "b7402")
+        self.assertEqual(self.detect("Unknown laptop", ("04F3", "3230")), "up5401ea")
+        self.assertEqual(self.detect("", ("04F3", "3230")), "up5401ea")
 
     def test_unknown_laptop_and_touchpad(self):
         self.assertIsNone(self.detect("Unknown laptop", ("FFFF", "FFFF")))
@@ -51,7 +51,7 @@ class DetectLayoutTests(unittest.TestCase):
                 (base / "layouts" / f"{layout}.py").touch()
             (base / layout_detection.LAPTOP_TABLE).touch()
             (base / layout_detection.TOUCHPAD_TABLE).write_text(
-                "Vendor ID,Product ID,Driver,Base layout,Laptop,Event count\n"
+                "Vendor ID,Product ID,ACPI ID,Base layout,Laptop,Event count\n"
                 "04F3,0001,ASUE,few,Laptop A_A,9\n"
                 "04F3,0001,ASUE,many,Laptop A_A,15\n"
                 "04F3,0001,ASUE,,Laptop A_A,99\n")
