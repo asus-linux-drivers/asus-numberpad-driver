@@ -30,7 +30,7 @@ let
 in
 python313Packages.buildPythonPackage {
   pname = "asus-numberpad-driver";
-  version = "7.3.0";
+  version = "7.4.0";
   src = ../.;
 
   format = "other";

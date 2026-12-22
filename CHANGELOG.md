@@ -1,5 +1,21 @@
 # Changelog
 
+## 7.4.0 (22.12.2026)
+
+### Feature
+
+- Detect the layout at startup when it is not given (credits @martinszathmari)
+
+### Refactored
+
+- Replaced `python-periphery` with a raw I2C write (credits @martinszathmari)
+- Move the config file to `~/.config/asus-numberpad-driver` (credits @martinszathmari)
+
+### Fixed
+
+- Keep running when the keyboard is not readable (credits @jvillegas88)
+- Updated offline table for auto suggestions from gathered data (GA)
+
 ## 7.3.1 (12.12.2026)
 
 ### Fixed
