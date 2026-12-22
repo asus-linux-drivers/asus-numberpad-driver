@@ -18,6 +18,9 @@ INPUT_DEVICES_PATH = "/proc/bus/input/devices"
 
 LAPTOP_TABLE = "laptop_numberpad_layouts"
 TOUCHPAD_TABLE = "laptop_touchpad_numberpad_layouts.csv"
+# columns of TOUCHPAD_TABLE, read by position the same as in install_layout_auto_suggestion.sh
+# because the header names have changed over time
+VENDOR_ID, PRODUCT_ID, LAYOUT, LAPTOP, EVENT_COUNT = 0, 1, 3, 4, 5
 
 # the same touchpads as numberpad.py looks for (9008 and 9009 are touchscreens)
 TOUCHPAD_REGEX = re.compile(
@@ -73,11 +76,11 @@ def find_by_model(product_name, table_path, layouts):
 
 
 def find_most_reported(rows, layouts):
-    rows = [row for row in rows if row["Base layout"] in layouts]
+    rows = [row for row in rows if row[LAYOUT] in layouts]
     if not rows:
         return None
     # a tie is decided by the layout name, the same as in install_layout_auto_suggestion.sh
-    return max(rows, key=lambda row: (int(row["Event count"]), row["Base layout"]))["Base layout"]
+    return max(rows, key=lambda row: (int(row[EVENT_COUNT]), row[LAYOUT]))[LAYOUT]
 
 
 def detect_layout(base_dir, product_name=None, touchpad_ids=None):
@@ -97,13 +100,13 @@ def detect_layout(base_dir, product_name=None, touchpad_ids=None):
 
     if layout is None:
         with open(os.path.join(base_dir, TOUCHPAD_TABLE), encoding="utf-8", newline="") as f:
-            rows = list(csv.DictReader(f))
+            rows = [row for row in csv.reader(f) if len(row) > EVENT_COUNT][1:]
         layout = find_most_reported(
-            [row for row in rows if product_name and row["Laptop"] == product_name], layouts)
+            [row for row in rows if product_name and row[LAPTOP] == product_name], layouts)
         if layout is None:
             layout = find_most_reported(
                 [row for row in rows
-                 if (row["Vendor ID"], row["Product ID"]) == (vendor_id, product_id)], layouts)
+                 if (row[VENDOR_ID], row[PRODUCT_ID]) == (vendor_id, product_id)], layouts)
 
     # some touchpads need a variant of the layout, e.g. up5401ea-3145
     variant = f"{layout}-{product_id}"

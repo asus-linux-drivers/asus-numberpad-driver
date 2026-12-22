@@ -32,8 +32,8 @@ class DetectLayoutTests(unittest.TestCase):
         self.assertIsNone(self.detect("ASUS TUF Gaming F15 FX506HM_FX506HM", ("04F3", "3230")))
 
     def test_by_touchpad(self):
-        self.assertEqual(self.detect("Unknown laptop", ("04F3", "3230")), "b7402")
-        self.assertEqual(self.detect("", ("04F3", "3230")), "b7402")
+        self.assertEqual(self.detect("Unknown laptop", ("04F3", "3157")), "e210ma")
+        self.assertEqual(self.detect("", ("04F3", "3157")), "e210ma")
 
     def test_unknown_laptop_and_touchpad(self):
         self.assertIsNone(self.detect("Unknown laptop", ("FFFF", "FFFF")))
@@ -56,6 +56,23 @@ class DetectLayoutTests(unittest.TestCase):
                 "04F3,0001,ASUE,many,Laptop A_A,15\n"
                 "04F3,0001,ASUE,,Laptop A_A,99\n")
             self.assertEqual(detect_layout(directory, "Laptop A_A", UNKNOWN), "many")
+
+    def test_columns_are_read_by_position(self):
+        # the same as install_layout_auto_suggestion.sh, the header names have changed over time
+        for header in ("Vendor ID,Product ID,Driver,Base layout,Laptop,Event count",
+                       "Vendor ID,Product ID,ACPI ID,Layout,Laptop,Event count"):
+            with self.subTest(header=header), tempfile.TemporaryDirectory() as directory:
+                base = Path(directory)
+                (base / "layouts").mkdir()
+                for layout in ("by_laptop", "by_touchpad"):
+                    (base / "layouts" / f"{layout}.py").touch()
+                (base / layout_detection.LAPTOP_TABLE).touch()
+                (base / layout_detection.TOUCHPAD_TABLE).write_text(
+                    header + "\n"
+                    "04F3,0001,ASUE1410:00,by_laptop,Laptop A_A,2\n"
+                    "04F3,0002,ASUE1410:00,by_touchpad,Laptop B_B,3\n")
+                self.assertEqual(detect_layout(directory, "Laptop A_A", UNKNOWN), "by_laptop")
+                self.assertEqual(detect_layout(directory, "Laptop C_C", ("04F3", "0002")), "by_touchpad")
 
 
 class ReadTouchpadIdsTests(unittest.TestCase):
