@@ -49,6 +49,7 @@ python313Packages.buildPythonPackage {
   ];
 
   doCheck = false;
+  dontCheckPythonMetadata = true;
 
   # Skip build and just focus on copying files, no setuptools required
   buildPhase = ''
