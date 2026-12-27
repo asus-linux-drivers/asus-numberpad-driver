@@ -1,0 +1,74 @@
+
+name: Unit tests
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    name: Python unit tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            gcc \
+            pkg-config \
+            python3-dev \
+            libcairo2-dev \
+            libgirepository1.0-dev \
+            libxkbcommon-dev \
+            libwayland-dev \
+            wayland-protocols \
+            libxcb-render0-dev \
+            libxml2-dev \
+            libevdev-dev \
+            libsystemd-dev
+
+      - name: Install Python dependencies
+        shell: bash
+        run: |
+          constraints=()
+
+          if ! pkg-config --exists girepository-2.0; then
+            constraints+=("PyGObject<3.52")
+          fi
+
+          if pkg-config --exists xkbcommon && \
+             ! pkg-config --atleast-version=1.5 xkbcommon; then
+            constraints+=("xkbcommon<1.1")
+          fi
+
+          if [ ${#constraints[@]} -gt 0 ]; then
+            python -m pip install -r requirements.txt \
+              -c <(printf '%s\n' "${constraints[@]}")
+          else
+            python -m pip install -r requirements.txt
+          fi
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install -r requirements.systemd.txt
+          python -m pip install -r requirements.wayland.txt
+          python -m pip install -r requirements.x11.txt
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -p 'test_*.py' -v

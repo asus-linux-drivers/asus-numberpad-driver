@@ -2,7 +2,7 @@
 
 [![License: GPL v2](https://img.shields.io/badge/License-GPLv2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
 ![Maintainer](https://img.shields.io/badge/maintainer-ldrahnik-blue)
-![Contributor](https://img.shields.io/badge/contributor-kamack33-blue)
+[![Unit tests](https://github.com/asus-linux-drivers/asus-numberpad-driver/actions/workflows/tests.yml/badge.svg)](https://github.com/asus-linux-drivers/asus-numberpad-driver/actions/workflows/tests.yml)
 [![GitHub Release](https://img.shields.io/github/release/asus-linux-drivers/asus-numberpad-driver.svg?style=flat)](https://github.com/asus-linux-drivers/asus-numberpad-driver/releases)
 [![GitHub commits](https://img.shields.io/github/commits-since/asus-linux-drivers/asus-numberpad-driver/v7.4.0.svg)](https://GitHub.com/asus-linux-drivers/asus-numberpad-driver/commit/)
 [![GitHub issues-closed](https://img.shields.io/github/issues-closed/asus-linux-drivers/asus-numberpad-driver.svg)](https://GitHub.com/asus-linux-drivers/asus-numberpad-driver/issues?q=is%3Aissue+is%3Aclosed)
