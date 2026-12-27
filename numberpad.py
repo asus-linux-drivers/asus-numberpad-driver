@@ -708,8 +708,13 @@ def rebuild_keysym_index(keyboard_state, load_only_active_layout=True):
                 )
 
 
-def load_evdev_key_for_wayland(char, keyboard_state):
+def load_evdev_key_for_wayland(char, keyboard_state, visited=()):
     global gnome_current_layout_index, kde_current_layout_index, keysym_index
+
+    # Prevent infinite recursion when resolving cyclic modifier dependencies
+    # https://github.com/asus-linux-drivers/asus-numberpad-driver/issues/335
+    if char in visited:
+        return None
 
     keysym = xkb.keysym_from_name(char)
 
@@ -754,6 +759,7 @@ def load_evdev_key_for_wayland(char, keyboard_state):
                 break
 
             mod_evdev_keys = []
+            mod_keys_resolved = True
 
             if mod_bits != 0:
                 for mod_index in range(num_mods):
@@ -766,11 +772,25 @@ def load_evdev_key_for_wayland(char, keyboard_state):
 
                     mod_key = load_evdev_key_for_wayland(
                         mod_char,
-                        keyboard_state
+                        keyboard_state,
+                        visited + (char,)
                     )
 
-                    if mod_key:
-                        mod_evdev_keys.append(mod_key)
+                    if not mod_key:
+                        log.warning(
+                            "Cannot resolve required modifier %s (%s) for keysym %s; skipping key candidate",
+                            mod_name,
+                            mod_char,
+                            char
+                        )
+                        mod_keys_resolved = False
+                        break
+
+                    mod_evdev_keys.append(mod_key)
+
+            # Do not use an incomplete modifier combination.
+            if not mod_keys_resolved:
+                continue
 
             if mod_evdev_keys:
                 key = mod_evdev_keys + [EV_KEY.codes[int(keycode - 8)]]
