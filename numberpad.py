@@ -1019,6 +1019,8 @@ CONFIG_IDLE_TIME = "idle_time"
 CONFIG_IDLE_TIME_DEFAULT = 10
 CONFIG_DEFAULT_BACKLIGHT_LEVEL = "default_backlight_level"
 CONFIG_DEFAULT_BACKLIGHT_LEVEL_DEFAULT = "0x01"
+CONFIG_BACKLIGHT_LEVELS = "backlight_levels"
+CONFIG_BACKLIGHT_LEVELS_DEFAULT = ""
 CONFIG_LEFT_ICON_ACTIVATION_TIME = "top_left_icon_activation_time"
 CONFIG_LEFT_ICON_ACTIVATION_TIME_DEFAULT = True
 CONFIG_TOP_LEFT_ICON_BRIGHTNESS_FUNC_DISABLED = "top_left_icon_brightness_func_disabled"
@@ -2168,6 +2170,14 @@ def load_all_config_values():
     else:
       backlight_levels = getattr(model_layout, "backlight_levels", [])
 
+    configured_backlight_levels = config_get(CONFIG_BACKLIGHT_LEVELS, CONFIG_BACKLIGHT_LEVELS_DEFAULT)
+    if configured_backlight_levels:
+        layout_backlight_levels = getattr(model_layout, "backlight_levels", [])
+        requested_backlight_levels = [level.strip() for level in configured_backlight_levels.split(",") if level.strip()]
+        if requested_backlight_levels and all(level in layout_backlight_levels for level in requested_backlight_levels):
+            backlight_levels = requested_backlight_levels
+        else:
+            log.warning("Configured backlight levels %s are not all supported by this layout, keeping layout levels", configured_backlight_levels)
     default_backlight_level = config_get(CONFIG_DEFAULT_BACKLIGHT_LEVEL, CONFIG_DEFAULT_BACKLIGHT_LEVEL_DEFAULT)
     if default_backlight_level == "0x01":
         try:
