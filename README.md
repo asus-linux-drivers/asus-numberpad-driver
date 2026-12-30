@@ -693,7 +693,7 @@ Example: If you want to set the size of top right icon to bigger and you have ch
 | `left_offset`                                 |          | `0` (px)            | left NumberPad offset
 | `bottom_offset`                               |          | `0` (px)            | bottom NumberPad offset
 | **Backlight**                                 |          |                   |
-| `backlight_levels`                            |          |                   | array of backlight levels in hex format `0x00` for brightness change by `top_left_icon` (values for turn on (`0x01`) and turn off (`0x00`) are hard-coded)
+| `backlight_levels` | | empty | comma-separated list of backlight levels cycled through when the brightness key is pressed, e.g. `0x41,0x44,0x48`; overrides the levels defined by the layout, each level must be supported by the layout, if unset, empty or invalid the layout levels are used |
 
 ### Keyboard layout co-activator keys
 
