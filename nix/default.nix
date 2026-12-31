@@ -36,16 +36,16 @@ python313Packages.buildPythonPackage {
   format = "other";
 
   propagatedBuildInputs = with pkgs; [
-    ibus
+    ibus.out
     libevdev
-    curl
+    curl.out
     compat.xinput
     i2c-tools
-    libxml2
-    libxkbcommon
+    libxml2.out
+    libxkbcommon.out
     libgcc
     gcc
-    pythonPackages  # Python dependencies already include python313
+    pythonPackages # Python dependencies already include python313
   ];
 
   doCheck = false;
