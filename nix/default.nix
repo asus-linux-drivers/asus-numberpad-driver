@@ -31,30 +31,26 @@ in
 python313Packages.buildPythonPackage {
   pname = "asus-numberpad-driver";
   version = "7.4.0";
-  src = ../.;
+  src = lib.cleanSource ../.;
 
   format = "other";
 
   propagatedBuildInputs = with pkgs; [
-    ibus
+    ibus.out
     libevdev
-    curl
+    curl.out
     compat.xinput
     i2c-tools
-    libxml2
-    libxkbcommon
+    libxml2.out
+    libxkbcommon.out
     libgcc
     gcc
-    pythonPackages  # Python dependencies already include python313
+    pythonPackages # Python dependencies already include python313
   ];
 
-  doCheck = false;
+  dontBuild = false; # Skip build and just focus on copying files, no setuptools required
+  doCheck = false; # Skip tests there are no tests available
   dontCheckPythonMetadata = true;
-
-  # Skip build and just focus on copying files, no setuptools required
-  buildPhase = ''
-    echo "Skipping build phase since there's no setup.py"
-  '';
 
   # Install files for driver and layouts
   installPhase = ''
