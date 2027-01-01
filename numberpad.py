@@ -2179,16 +2179,19 @@ def load_all_config_values():
         else:
             log.warning("Configured backlight levels %s are not all supported by this layout, keeping layout levels", configured_backlight_levels)
     default_backlight_level = config_get(CONFIG_DEFAULT_BACKLIGHT_LEVEL, CONFIG_DEFAULT_BACKLIGHT_LEVEL_DEFAULT)
-    if default_backlight_level == "0x01":
-        try:
+
+    try:
+        if default_backlight_level == "0x01":
             brightness = backlight_levels.index(config.get(CONFIG_SECTION, CONFIG_LAST_BRIGHTNESS))
-        except:
-            # idle functionality needs (if possible) to set up previous state of brightness and because I do not know at this moment how to read current brightness,
-            # we know only how to set up that so is necessary set default value to config if does not exist (and brightness levels are supported!!)
-            #
-            if len(backlight_levels) > 0:
-                brightness = len(backlight_levels) - 1
-                config_set(CONFIG_LAST_BRIGHTNESS, backlight_levels[brightness], True, True)
+        else:
+            brightness = backlight_levels.index(default_backlight_level)
+    except:
+        # idle functionality needs (if possible) to set up previous state of brightness and because I do not know at this moment how to read current brightness,
+        # we know only how to set up that so is necessary set default value to config if does not exist (and brightness levels are supported!!)
+        #
+        if len(backlight_levels) > 0:
+            brightness = len(backlight_levels) - 1
+            config_set(CONFIG_LAST_BRIGHTNESS, backlight_levels[brightness], True, True)
 
     top_left_icon_brightness_func_disabled = config_get(CONFIG_TOP_LEFT_ICON_BRIGHTNESS_FUNC_DISABLED, CONFIG_TOP_LEFT_ICON_BRIGHTNESS_FUNC_DISABLED_DEFAULT)
     if not backlight_levels or not top_left_icon_height or not top_left_icon_width:
