@@ -693,7 +693,7 @@ Example: If you want to set the size of top right icon to bigger and you have ch
 | `left_offset`                                 |          | `0` (px)            | left NumberPad offset
 | `bottom_offset`                               |          | `0` (px)            | bottom NumberPad offset
 | **Backlight**                                 |          |                   |
-| `backlight_levels`                            |          | empty             | comma-separated list of backlight levels in the config file, cycled through when the brightness key is pressed, e.g. `0x41,0x44,0x48`; overrides the levels defined by the layout, each level must be supported by the layout, if unset, empty or invalid the layout levels are used |
+| `backlight_levels`                            |          |                   | array of backlight levels in hex format `0x00` for brightness change by `top_left_icon` (values for turn on (`0x01`) and turn off (`0x00`) are hard-coded)
 
 ### Keyboard layout co-activator keys
 
@@ -770,6 +770,7 @@ idle_time = 30
 idle_enabled = 0
 top_left_icon_slide_func_disabled = 0
 top_right_icon_coactivator_key = Shift
+backlight_levels = 0x41,0x44,0x48
 ```
 
 | Option                                        | Required | Default           | Description |
@@ -800,6 +801,7 @@ top_right_icon_coactivator_key = Shift
 | `top_right_icon_coactivator_key`                     |          | ``            | empty default means no co-activator keys are required (valid values are `Shift`, `Control` or `Alt` delimeted by space)<br><br>this works only for activation using slide gestures from the top left or top right icon or by touching the top right icon that IS NOT part of the grid (when the top right icon is part of grid, the co-activator must be configured inside layout keys - as described under the heading Keyboard layout co-activator keys)
 **Backlight**                                   |          |                   |
 | `default_backlight_level`                     |          | `0x01`            | default backlight level in hex format `0x00` (must be the value from layout `backlight_levels` or value for disabled brightness `0x00` or value for usage of last used brightness `0x01`)
+| `backlight_levels`                            |          |              | comma-separated list of backlight levels in the config file, cycled through when the brightness key is pressed, e.g. `0x41,0x44,0x48`; overrides the levels defined by the layout, each level must be supported by the layout, if unset, empty or invalid the layout levels are used |
 **Idle**                                   |          |                   |
 | `idled`                     |          | `0`            | state whether is NumberPad idled (not disabled but decreased brightness)
 | `idled_brightness`                     |          | `30` [%]            |  in percents decreased brightness in idle
