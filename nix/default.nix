@@ -48,13 +48,9 @@ python313Packages.buildPythonPackage {
     pythonPackages # Python dependencies already include python313
   ];
 
-  doCheck = false;
+  dontBuild = false; # Skip build and just focus on copying files, no setuptools required
+  doCheck = false; # Skip tests there are no tests available
   dontCheckPythonMetadata = true;
-
-  # Skip build and just focus on copying files, no setuptools required
-  buildPhase = ''
-    echo "Skipping build phase since there's no setup.py"
-  '';
 
   # Install files for driver and layouts
   installPhase = ''
